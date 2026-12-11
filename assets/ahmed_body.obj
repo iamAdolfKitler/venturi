@@ -1,0 +1,33 @@
+# Ahmed Reference Body (25-deg rear slant, 4.18m scaled automotive aero benchmark)
+v -2.09 0.25 -0.78
+v -2.09 0.25  0.78
+v -1.96 0.18 -0.78
+v -1.96 0.18  0.78
+v  2.09 0.18 -0.78
+v  2.09 0.18  0.78
+v  2.09 0.92 -0.78
+v  2.09 0.92  0.78
+v  1.15 1.36 -0.78
+v  1.15 1.36  0.78
+v -1.85 1.36 -0.78
+v -1.85 1.36  0.78
+v -2.09 1.05 -0.78
+v -2.09 1.05  0.78
+v -2.09 0.55 -0.78
+v -2.09 0.55  0.78
+# Front nose & rounding
+f 1 2 4 3
+f 15 16 2 1
+f 13 14 16 15
+f 11 12 14 13
+# Roof & rear slant
+f 9 10 12 11
+f 7 8 10 9
+# Rear vertical transom
+f 5 6 8 7
+# Underbody floor
+f 3 4 6 5
+# Left side (-Z)
+f 1 3 5 7 9 11 13 15
+# Right side (+Z)
+f 16 14 12 10 8 6 4 2

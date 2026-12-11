@@ -1,0 +1,6 @@
+build/
+*.o
+*.d
+*.vtk
+*.csv
+.DS_Store
