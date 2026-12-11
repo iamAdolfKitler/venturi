@@ -2,6 +2,16 @@
 
 An interactive, GPU-accelerated **3D Wind Tunnel Simulator** built on top of the **[NoGravity](https://github.com/iamAdolfKitler/nogravity) (`libnogravity`)** physics engine, targeting **macOS (Apple Silicon / Metal)** first with a portable **SDL3 (`SDL_gpu`)** architecture ready for **Windows (Vulkan / Direct3D 12)**.
 
+## Screenshots
+
+| Model / Angle | Preview |
+|---|---|
+| **Ferrari SF90 Stradale — 3/4 Shaded + Volumetric Fog** | ![Ferrari SF90 3/4 View](docs/screenshots/sf90_hero.png) |
+| **Ferrari SF90 Stradale — Side Velocity Field & Streamlines** | ![Ferrari SF90 Side Velocity](docs/screenshots/sf90_side_vel.png) |
+| **McLaren F1 — 3/4 Shaded + Volumetric Fog** | ![McLaren F1 3/4 View](docs/screenshots/f1_hero.png) |
+| **McLaren F1 — Side Profile Aerodynamics** | ![McLaren F1 Side View](docs/screenshots/f1_side.png) |
+| **McLaren F1 — Top View Surface Pressure ($C_p$)** | ![McLaren F1 Top Pressure](docs/screenshots/f1_top_pressure.png) |
+
 ---
 
 ## Tech Stack Recommendation & Rationale

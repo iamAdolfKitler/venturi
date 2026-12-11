@@ -62,6 +62,10 @@ void SDLCALL on_save_file_dialog(void* userdata, const char* const* filelist, in
 
 int main(int argc, char** argv) {
     int smoke_test_frames = 0;
+    int cli_cam = 0;
+    int cli_mode = -1;
+    bool cli_smoke_vel = false;
+    float cli_rake_h = -1.0f;
     bool test_reset = false;
     bool test_sliders = false;
     bool trace = false;
@@ -76,6 +80,14 @@ int main(int argc, char** argv) {
             initial_obj_path = argv[++i];
         } else if (std::strcmp(argv[i], "--screenshot") == 0 && i + 1 < argc) {
             screenshot_path = argv[++i];
+        } else if (std::strcmp(argv[i], "--cam") == 0 && i + 1 < argc) {
+            cli_cam = std::clamp(std::stoi(argv[++i]), 0, 3);
+        } else if (std::strcmp(argv[i], "--mode") == 0 && i + 1 < argc) {
+            cli_mode = std::clamp(std::stoi(argv[++i]), 0, 3);
+        } else if (std::strcmp(argv[i], "--smoke-vel") == 0) {
+            cli_smoke_vel = true;
+        } else if (std::strcmp(argv[i], "--rake-h") == 0 && i + 1 < argc) {
+            cli_rake_h = std::clamp(std::stof(argv[++i]), 0.20f, 2.80f);
         } else if (std::strcmp(argv[i], "--test-reset") == 0) {
             test_reset = true;
         } else if (std::strcmp(argv[i], "--test-sliders") == 0) {
@@ -115,9 +127,11 @@ int main(int argc, char** argv) {
     AppState state;
     if (no_reflect) state.show_floor_reflection = false;
     if (no_smoke) state.show_smoke = false;
+    if (cli_smoke_vel) state.color_smoke_by_velocity = true;
+    if (cli_rake_h > 0.0f) state.smoke.rake_height_m = cli_rake_h;
     StudioUI ui;
     OrbitCamera camera;
-    camera.set_preset(0);
+    camera.set_preset(cli_cam);
 
     // Load initial model (.obj / .glb CLI arg or built-in Sports Coupe)
     if (trace) std::cerr << "[trace] loading model...\n" << std::flush;
@@ -131,6 +145,10 @@ int main(int argc, char** argv) {
     } else {
         current_mesh = create_builtin_sports_coupe();
         state.model_name = "Built-in Sports Coupe";
+    }
+    if (cli_mode >= 0) {
+        state.display_mode = static_cast<MeshDisplayMode>(cli_mode);
+        state.show_wireframe = (cli_mode == 0);
     }
     if (trace) std::cerr << "[trace] model loaded: verts=" << current_mesh.positions.size() << " tex=" << current_mesh.textures.size() << " sub=" << current_mesh.submeshes.size() << "\n" << std::flush;
 
