@@ -8,21 +8,6 @@ find_package(Threads REQUIRED)
 find_package(SDL3 REQUIRED)
 find_package(Freetype REQUIRED)
 
-# Link against NoGravity physics engine (either parent dir or sibling ../nogravity)
-if(NOT DEFINED NOGRAVITY_DIR)
-    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../include/nogravity/nogravity.hpp")
-        set(NOGRAVITY_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
-    else()
-        set(NOGRAVITY_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../nogravity")
-    endif()
-endif()
-
-if(NOT TARGET nogravity)
-    set(NOGRAVITY_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-    set(NOGRAVITY_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-    add_subdirectory("${NOGRAVITY_DIR}" nogravity_engine_build)
-endif()
-
 add_executable(Venturi
     src/main.cpp
     src/core/obj_loader.cpp
@@ -34,15 +19,17 @@ add_executable(Venturi
     src/render/font_atlas.cpp
     src/render/gpu_renderer.cpp
     src/ui/studio_ui.cpp
+    vendor/nogravity/src/core/thread_pool.cpp
+    vendor/nogravity/src/fluids/lbm.cpp
+    vendor/nogravity/src/fluids/aerodynamics.cpp
 )
 
 target_include_directories(Venturi PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    "${NOGRAVITY_DIR}/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/vendor/nogravity/include"
 )
 
 target_link_libraries(Venturi PRIVATE
-    nogravity
     SDL3::SDL3
     Freetype::Freetype
     Threads::Threads

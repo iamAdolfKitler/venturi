@@ -46,10 +46,9 @@ To integrate your own multiphysics fluid solver instead of `NoGravitySolverAdapt
 
 ## Build & Run (macOS)
 
-Requires **[NoGravity](https://github.com/iamAdolfKitler/nogravity)** cloned beside this repo (`../nogravity`) or as parent directory, plus `SDL3`, `freetype`, and `jpeg-turbo` (`brew install sdl3 freetype jpeg-turbo`):
+Requires `SDL3`, `freetype`, and `jpeg-turbo` (`brew install sdl3 freetype jpeg-turbo`). All required **NoGravity** fluids (`LBM3D`, `AeroTunnel3D`) and thread-pool sources are bundled in `vendor/nogravity/`—no external physics engine setup required:
 
 ```bash
-git clone https://github.com/iamAdolfKitler/nogravity.git
 git clone https://github.com/iamAdolfKitler/venturi.git
 cd venturi
 make -j8
